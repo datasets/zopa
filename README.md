@@ -2,6 +2,8 @@
 
 Data on interest rate and risk (default rates) at ZOPA, the peer-to-peer marketplace for money.
 
+This is a frozen snapshot (offers up to September 2011) and is no longer updated: Zopa closed its peer-to-peer lending platform in December 2021 and the source report no longer exists.
+
 ### Data
 
 Downloaded directly from ZOPA's website (see home page url).

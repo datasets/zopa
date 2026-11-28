@@ -25,5 +25,6 @@
   "tags": ["lending", "economics", "microfinance", "interest-rates", "todo.isitopendata"], 
   "title": "ZOPA Market Interest Rate and Risk Data", 
   "url": "https://uk.zopa.com/ZopaWeb/public/lending/meet-dave.html", 
-  "version": "2011-09"
+  "version": "2011-09",
+  "upkeep": {"mode": "frozen", "snapshot": "2011-09-11"}
 }
