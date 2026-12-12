@@ -36,7 +36,7 @@
     "mode": "frozen",
     "snapshot": "2011-09-11"
   },
-  "description": "Lenders on Zopa in 2011 asked a typical 6.7% a year from the safest borrowers and almost 11% from the riskiest. All 8,000 lending offers on the order book of Zopa, the UK peer-to-peer lending site, in September 2011, with rate, amount, risk band and loan term.",
+  "description": "Lenders on Zopa in 2011 asked a typical 6.7% a year from the safest borrowers and almost 11% from the riskiest. All of the roughly 8,000 lending offers on the order book of Zopa, the UK peer-to-peer lending site, in September 2011, with rate, amount, risk band and loan term.",
   "views": [
     {
       "name": "offer-rate-by-market",
