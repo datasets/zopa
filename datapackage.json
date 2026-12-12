@@ -73,7 +73,10 @@
           }
         ],
         "mark": {
-          "type": "bar"
+          "type": "point",
+          "filled": true,
+          "size": 220,
+          "opacity": 1
         },
         "encoding": {
           "x": {
@@ -91,15 +94,17 @@
               "labelAngle": 0
             }
           },
-          "xOffset": {
-            "field": "term",
-            "type": "nominal"
-          },
           "y": {
             "field": "median_rate",
             "type": "quantitative",
             "axis": {
               "title": "Median rate asked (% a year)"
+            },
+            "scale": {
+              "domain": [
+                0,
+                12
+              ]
             }
           },
           "color": {
