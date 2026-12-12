@@ -1,30 +1,145 @@
 {
-  "author": "ZOPA Ltd", 
-  "author_email": "", 
-  "download_url": "", 
-  "extras": {}, 
-  "id": "", 
-  "license": "", 
-  "maintainer": "Rufus Pollock", 
-  "maintainer_email": "rufus.pollock@okfn.org", 
-  "name": "zopa-market-information", 
-  "notes": "", 
-  "relationships": "", 
+  "author": "ZOPA Ltd",
+  "author_email": "",
+  "download_url": "",
+  "extras": {},
+  "id": "",
+  "license": "",
+  "maintainer": "Rufus Pollock",
+  "maintainer_email": "rufus.pollock@okfn.org",
+  "name": "zopa-market-information",
+  "notes": "",
+  "relationships": "",
   "resources": [
-      {
-          "url": "http://thedatahub.org/storage/f/file/857de5ed-be36-469b-bca7-f0457484b838",
-          "name": "market_quote_report.csv",
-          "path": "data/market_quote_report.csv",
-          "description": "Interest rates in the market",
-          "format": "csv",
-          "mimetype": "text/csv",
-          "size": 550090,
-          "hash": "md5:7e56ad24dcb2188ff9f3e62615a51bf0"
-      }
-  ], 
-  "tags": ["lending", "economics", "microfinance", "interest-rates", "todo.isitopendata"], 
-  "title": "ZOPA Market Interest Rate and Risk Data", 
-  "url": "https://uk.zopa.com/ZopaWeb/public/lending/meet-dave.html", 
+    {
+      "url": "http://thedatahub.org/storage/f/file/857de5ed-be36-469b-bca7-f0457484b838",
+      "name": "market_quote_report.csv",
+      "path": "data/market_quote_report.csv",
+      "description": "Interest rates in the market",
+      "format": "csv",
+      "mimetype": "text/csv",
+      "size": 550090,
+      "hash": "md5:7e56ad24dcb2188ff9f3e62615a51bf0"
+    }
+  ],
+  "tags": [
+    "lending",
+    "economics",
+    "microfinance",
+    "interest-rates",
+    "todo.isitopendata"
+  ],
+  "title": "Zopa Peer-to-Peer Lending Rates, 2011",
+  "url": "https://uk.zopa.com/ZopaWeb/public/lending/meet-dave.html",
   "version": "2011-09",
-  "upkeep": {"mode": "frozen", "snapshot": "2011-09-11"}
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2011-09-11"
+  },
+  "description": "Lenders on Zopa in 2011 asked a typical 6.7% a year from the safest borrowers and almost 11% from the riskiest. All 8,000 lending offers on the order book of Zopa, the UK peer-to-peer lending site, in September 2011, with rate, amount, risk band and loan term.",
+  "views": [
+    {
+      "name": "offer-rate-by-market",
+      "title": "Zopa lenders asked about 4 points more interest from the riskiest borrowers",
+      "description": "Median interest rate offered by lenders, by Zopa risk band and loan term, September 2011. A* is the safest band and C the riskiest; Y was Zopa's band for young borrowers.",
+      "resources": [
+        "market_quote_report.csv"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toNumber(datum['Offer Rate'])*100",
+            "as": "rate"
+          },
+          {
+            "calculate": "datum.Term + ' months'",
+            "as": "term"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "median",
+                "field": "rate",
+                "as": "median_rate"
+              }
+            ],
+            "groupby": [
+              "Market",
+              "term"
+            ]
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "x": {
+            "field": "Market",
+            "type": "nominal",
+            "sort": [
+              "A*",
+              "A",
+              "B",
+              "C",
+              "Y"
+            ],
+            "axis": {
+              "title": "Risk band",
+              "labelAngle": 0
+            }
+          },
+          "xOffset": {
+            "field": "term",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "median_rate",
+            "type": "quantitative",
+            "axis": {
+              "title": "Median rate asked (% a year)"
+            }
+          },
+          "color": {
+            "field": "term",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "36 months",
+                "60 months"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            },
+            "legend": {
+              "title": "Loan term",
+              "orient": "top"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Market",
+              "type": "nominal",
+              "title": "Risk band"
+            },
+            {
+              "field": "term",
+              "type": "nominal",
+              "title": "Loan term"
+            },
+            {
+              "field": "median_rate",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Median rate (% a year)"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

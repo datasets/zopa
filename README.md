@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/zopa"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Data on interest rate and risk (default rates) at ZOPA, the peer-to-peer marketplace for money.
+Lenders on Zopa in 2011 asked a typical 6.7% a year from the safest borrowers and almost 11% from the riskiest. All 8,000 lending offers on the order book of Zopa, the UK peer-to-peer lending site, in September 2011, with rate, amount, risk band and loan term.
 
 This is a frozen snapshot (offers up to September 2011) and is no longer updated: Zopa closed its peer-to-peer lending platform in December 2021 and the source report no longer exists.
 
